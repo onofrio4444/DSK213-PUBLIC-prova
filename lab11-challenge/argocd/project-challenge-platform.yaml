@@ -6,7 +6,7 @@ metadata:
 spec:
   description: Non-production delivery domain for the final challenge
   sourceRepos:
-    - https://github.com/desotech-it/DSK213-PUBLIC.git
+    - https://github.com/onofrio4444/DSK213-PUBLIC.git
   destinations:
     - namespace: challenge-*
       server: https://kubernetes.default.svc

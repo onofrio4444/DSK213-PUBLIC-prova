@@ -21,7 +21,7 @@ spec:
     spec:
       project: challenge-platform
       source:
-        repoURL: https://github.com/desotech-it/DSK213-PUBLIC.git
+        repoURL: https://github.com/onofrio4444/DSK213-PUBLIC.git
         targetRevision: main
         path: lab11-challenge/charts/webapp
         helm:

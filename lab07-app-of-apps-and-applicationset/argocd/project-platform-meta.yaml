@@ -6,7 +6,7 @@ metadata:
 spec:
   description: Meta project for app-of-apps and ApplicationSet patterns
   sourceRepos:
-    - https://github.com/desotech-it/DSK213-PUBLIC.git
+    - https://github.com/onofrio4444/DSK213-PUBLIC.git
   destinations:
     - namespace: argocd
       server: https://kubernetes.default.svc

@@ -6,7 +6,7 @@ metadata:
 spec:
   description: Non-production demo workloads
   sourceRepos:
-    - https://github.com/desotech-it/DSK213-PUBLIC.git
+    - https://github.com/onofrio4444/DSK213-PUBLIC.git
   destinations:
     - namespace: dev-*
       server: https://kubernetes.default.svc

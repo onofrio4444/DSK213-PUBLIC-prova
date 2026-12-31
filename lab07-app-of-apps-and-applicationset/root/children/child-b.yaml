@@ -6,7 +6,7 @@ metadata:
 spec:
   project: platform-meta
   source:
-    repoURL: https://github.com/desotech-it/DSK213-PUBLIC.git
+    repoURL: https://github.com/onofrio4444/DSK213-PUBLIC.git
     targetRevision: main
     path: lab07-app-of-apps-and-applicationset/apps/child-b
   destination:
