@@ -1,0 +1,57 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: multi-wave-smoke-test
+  namespace: dev-multi-wave
+  annotations:
+    argocd.argoproj.io/hook: PostSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+    argocd.argoproj.io/sync-wave: "3"
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: smoke-test
+          image: busybox:1.36
+          command:
+            - sh
+            - -c
+            - |
+              echo "=========================================="
+              echo "[Smoke Test] Starting full-stack validation"
+              echo "=========================================="
+
+              echo "[Smoke Test] Checking database service..."
+              if nslookup database.dev-multi-wave.svc.cluster.local >/dev/null 2>&1; then
+                echo "[Smoke Test] Database DNS: OK"
+              else
+                echo "[Smoke Test] Database DNS: FAILED"; exit 1
+              fi
+
+              echo "[Smoke Test] Checking backend service..."
+              for i in 1 2 3 4 5; do
+                if wget -q -O- http://backend.dev-multi-wave.svc.cluster.local/ >/dev/null 2>&1; then
+                  echo "[Smoke Test] Backend HTTP: OK"; break
+                fi
+                if [ "$i" = "5" ]; then
+                  echo "[Smoke Test] Backend HTTP: FAILED"; exit 1
+                fi
+                sleep 2
+              done
+
+              echo "[Smoke Test] Checking frontend service..."
+              for i in 1 2 3 4 5; do
+                if wget -q -O- http://frontend.dev-multi-wave.svc.cluster.local/ >/dev/null 2>&1; then
+                  echo "[Smoke Test] Frontend HTTP: OK"; break
+                fi
+                if [ "$i" = "5" ]; then
+                  echo "[Smoke Test] Frontend HTTP: FAILED"; exit 1
+                fi
+                sleep 2
+              done
+
+              echo "=========================================="
+              echo "[Smoke Test] All services operational"
+              echo "=========================================="
