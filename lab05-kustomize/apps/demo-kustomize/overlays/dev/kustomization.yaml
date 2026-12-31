@@ -19,6 +19,6 @@ patches:
 configMapGenerator:
   - name: app-config
     literals:
-      - LOG_LEVEL=debug
+      - LOG_LEVEL=info
       - ENV_NAME=development
       - FEATURE_DARK_MODE=true
