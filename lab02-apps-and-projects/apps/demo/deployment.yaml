@@ -6,7 +6,6 @@ metadata:
     app: demo-app
 spec:
   replicas: 2
-  progressDeadlineSeconds: 30
   selector:
     matchLabels:
       app: demo-app
@@ -17,7 +16,7 @@ spec:
     spec:
       containers:
         - name: web
-          image: nginx:nonexistent-tag-99999
+          image: nginx:1.27-alpine
           ports:
             - containerPort: 80
           resources:
