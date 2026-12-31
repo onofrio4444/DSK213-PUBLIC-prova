@@ -14,3 +14,11 @@ patches:
     target:
       kind: Deployment
       name: demo-kustomize
+  - path: configmap-env-patch.yaml
+
+configMapGenerator:
+  - name: app-config
+    literals:
+      - LOG_LEVEL=debug
+      - ENV_NAME=development
+      - FEATURE_DARK_MODE=true
